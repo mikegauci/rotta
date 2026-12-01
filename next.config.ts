@@ -87,6 +87,13 @@ const nextConfig: NextConfig = {
         "https://wdctbixfjvwbvqlylpuf.supabase.co/storage/v1/object/public/**",
       ),
     ],
+    // Each cache miss is a billed transformation. Supabase sends a short
+    // max-age, so without this every image was transformed again every few
+    // hours. Uploads get new paths, so a month-old cached copy is safe.
+    minimumCacheTTL: 2678400, // 31 days
+    // Fewer widths means fewer distinct variants to transform per image.
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 256, 384],
   },
   partialPrefetching: true,
   // Next.js renders every page on the server for the crawlers on this list
